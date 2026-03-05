@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE packagegui SYSTEM "../schema/packages.dtd">
+<?xml-stylesheet type="text/xsl" href="../xsl/package.xsl"?>
+<packagegui>
+	<copyright>
+	<![CDATA[
+/* $Id$ */
+/* ====================================================================================== */
+/*
+	ntop.xml
+	part of pfSense (https://www.pfSense.org/)
+	Copyright (C) 2011-2013 Jim Pingle
+	Copyright (C) 2015 ESF, LLC
+	All rights reserved.
+*/
+/* ====================================================================================== */
+/*
+	Redistribution and use in source and binary forms, with or without
+	modification, are permitted provided that the following conditions are met:
+
+
+	1. Redistributions of source code must retain the above copyright notice,
+	   this list of conditions and the following disclaimer.
+
+	2. Redistributions in binary form must reproduce the above copyright
+	   notice, this list of conditions and the following disclaimer in the
+	   documentation and/or other materials provided with the distribution.
+
+
+	THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES,
+	INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+	AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+	AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+	OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+	SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+	INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+	CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+	ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+	POSSIBILITY OF SUCH DAMAGE.
+*/
+/* ====================================================================================== */
+	]]>
+	</copyright>
+	<name>ntop</name>
+	<version>2.3.2</version>
+	<title>Diagnostics: ntop Settings</title>
+	<include_file>/usr/local/pkg/ntop.inc</include_file>
+	<additional_files_needed>
+		<prefix>/usr/local/pkg/</prefix>
+		<item>https://packages.pfsense.org/packages/config/ntop2/ntop.inc</item>
+	</additional_files_needed>
+	<additional_files_needed>
+		<prefix>/etc/inc/priv/</prefix>
+		<item>https://packages.pfsense.org/packages/config/ntop2/ntop.priv.inc</item>
+	</additional_files_needed>
+	<aftersaveredirect>pkg_edit.php?xml=ntop.xml</aftersaveredirect>
+	<menu>
+		<name>ntop Settings</name>
+		<section>Diagnostics</section>
+		<url>/pkg_edit.php?xml=ntop.xml</url>
+	</menu>
+	<menu>
+		<name>ntop</name>
+		<tooltiptext>Access ntop</tooltiptext>
+		<section>Diagnostics</section>
+		<url>http://$myurl:3000</url>
+		<depends_on_service>ntop</depends_on_service>
+	</menu>
+	<service>
+		<name>ntop</name>
+		<rcfile>ntop.sh</rcfile>
+		<executable>ntop</executable>
+		<description>NTOP Network Traffic Monitor</description>
+	</service>
+	<tabs>
+		<tab>
+			<text>Settings</text>
+			<url>/pkg_edit.php?xml=ntop.xml</url>
+			<active/>
+		</tab>
+		<tab>
+			<text>Access ntop</text>
+			<url>http://$myurl:3000</url>
+		</tab>
+	</tabs>
+	<fields>
+		<field>
+			<fielddescr>Enable ntop</fielddescr>
+			<fieldname>enable</fieldname>
+			<description>Check this to enable ntop.</description>
+			<type>checkbox</type>
+		</field>
+		<field>
+			<fielddescr>Keep Data/Settings</fielddescr>
+			<fieldname>keepdata</fieldname>
+			<description>
+				<![CDATA[
+				Check this to keep ntop settings, graphs and traffic data. (Default: on)<br />
+				<strong><span class="errmsg">Note:</span> If 'Keep Data/Settings' is disabled, all settings and data will be wiped on package uninstall/reinstall/upgrade!</strong>
+				]]>
+			</description>
+			<type>checkbox</type>
+			<default_value>on</default_value>
+		</field>
+		<field>
+			<fielddescr>ntop Admin Password</fielddescr>
+			<fieldname>password</fieldname>
+			<description>Enter the password for the NTOP Web GUI. Minimum 5 characters.</description>
+			<type>password</type>
+			<required>true</required>
+			<size>20</size>
+		</field>
+		<field>
+			<fielddescr>Confirm ntop Admin Password</fielddescr>
+			<fieldname>passwordagain</fieldname>
+			<type>password</type>
+			<required>true</required>
+			<size>20</size>
+		</field>
+		<field>
+			<fielddescr>Interface</fielddescr>
+			<fieldname>interface_array</fieldname>
+			<type>interfaces_selection</type>
+			<size>3</size>
+			<value>lan</value>
+			<multiple>true</multiple>
+			<hideinterfaceregex>loopback</hideinterfaceregex>
+		</field>
+		<field>
+			<fielddescr>Disallow merging interfaces</fielddescr>
+			<fieldname>disallowmerge</fieldname>
+			<description>
+				<![CDATA[
+				By default, traffic information obtained by all the interfaces is merged together as if the traffic was seen by only one interface.<br />
+				Use this option to keep traffic separate by interface. (Default: Disabled)
+				]]>
+			</description>
+			<type>checkbox</type>
+		</field>
+	</fields>
+	<custom_php_install_command>
+		ntop_php_install_command();
+	</custom_php_install_command>
+	<custom_php_deinstall_command>
+		ntop_php_deinstall_command();
+	</custom_php_deinstall_command>
+	<custom_php_resync_config_command>
+		sync_package_ntop();
+	</custom_php_resync_config_command>
+	<custom_php_validation_command>
+		ntop_validate_input($_POST, $input_errors);
+	</custom_php_validation_command>
+</packagegui>

@@ -1,7 +1,3 @@
-FreeBSD-src/
-ports/
-pfsense-master/
-pfsense-packages-master/
 *.iso
 *.img
 *.txz
